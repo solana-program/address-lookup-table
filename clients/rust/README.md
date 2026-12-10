@@ -7,7 +7,7 @@ A generated Rust library for the Address Lookup Table program.
 To build and test your Rust client from the root of the repository, you may use the following command.
 
 ```sh
-pnpm clients:js:test
+make test-clients-rust
 ```
 
-This will start a new local validator, if one is not already running, and run the tests for your Rust client.
+This builds the Rust client and runs its tests with Cargo. No local validator is needed.
