@@ -3478,9 +3478,11 @@ dependencies = [
  "solana-account",
  "solana-account-info",
  "solana-address 2.8.0",
+ "solana-address-lookup-table-program",
  "solana-cpi",
  "solana-instruction 4.0.0",
  "solana-program-error",
+ "solana-pubkey 4.4.0",
  "solana-rpc-client",
  "spl-collections",
 ]
