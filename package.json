@@ -3,7 +3,7 @@
     "devDependencies": {
         "@codama/renderers-js": "^2.7.0",
         "@codama/renderers-rust": "^3.2.0",
-        "codama": "^1.10.2",
+        "codama": "^1.11.1",
         "typescript": "^7.0.2"
     },
     "engines": {
