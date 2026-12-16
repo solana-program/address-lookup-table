@@ -1,30 +1,30 @@
-#### 2026-12-16 16:34:38.567296833 UTC
+#### 2026-12-16 16:51:47.444128112 UTC
 
-Solana CLI Version: solana-cli 4.1.0 (src:d3f1f55c; feat:c763ae0a, client:Agave)
+Solana CLI Version: solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
 
 | Name | CUs | Delta |
 |------|------|-------|
-| create_lookup_table | 9794 | -76 |
-| freeze_lookup_table | 1750 | -60 |
-| extend_lookup_table_from_0_to_1 | 5562 | -76 |
-| extend_lookup_table_from_0_to_10 | 7723 | -76 |
-| extend_lookup_table_from_0_to_38 | 14447 | -76 |
-| extend_lookup_table_from_1_to_2 | 5562 | -76 |
-| extend_lookup_table_from_1_to_10 | 7483 | -76 |
-| extend_lookup_table_from_1_to_39 | 14447 | -76 |
-| extend_lookup_table_from_5_to_6 | 5562 | -76 |
-| extend_lookup_table_from_5_to_15 | 7724 | -76 |
-| extend_lookup_table_from_5_to_43 | 14447 | -76 |
-| extend_lookup_table_from_25_to_26 | 5565 | -76 |
-| extend_lookup_table_from_25_to_35 | 7726 | -76 |
-| extend_lookup_table_from_25_to_63 | 14450 | -76 |
-| extend_lookup_table_from_50_to_88 | 14453 | -76 |
-| extend_lookup_table_from_100_to_138 | 14459 | -76 |
-| extend_lookup_table_from_150_to_188 | 14466 | -76 |
-| extend_lookup_table_from_200_to_238 | 14472 | -76 |
-| extend_lookup_table_from_255_to_256 | 5594 | -76 |
-| deactivate_lookup_table | 2846 | -64 |
-| close_lookup_table | 2752 | -62 |
+| create_lookup_table | 9539 | -331 |
+| freeze_lookup_table | 1657 | -153 |
+| extend_lookup_table_from_0_to_1 | 5388 | -250 |
+| extend_lookup_table_from_0_to_10 | 7549 | -250 |
+| extend_lookup_table_from_0_to_38 | 14273 | -250 |
+| extend_lookup_table_from_1_to_2 | 5388 | -250 |
+| extend_lookup_table_from_1_to_10 | 7309 | -250 |
+| extend_lookup_table_from_1_to_39 | 14273 | -250 |
+| extend_lookup_table_from_5_to_6 | 5388 | -250 |
+| extend_lookup_table_from_5_to_15 | 7550 | -250 |
+| extend_lookup_table_from_5_to_43 | 14273 | -250 |
+| extend_lookup_table_from_25_to_26 | 5391 | -250 |
+| extend_lookup_table_from_25_to_35 | 7552 | -250 |
+| extend_lookup_table_from_25_to_63 | 14276 | -250 |
+| extend_lookup_table_from_50_to_88 | 14279 | -250 |
+| extend_lookup_table_from_100_to_138 | 14285 | -250 |
+| extend_lookup_table_from_150_to_188 | 14292 | -250 |
+| extend_lookup_table_from_200_to_238 | 14298 | -250 |
+| extend_lookup_table_from_255_to_256 | 5420 | -250 |
+| deactivate_lookup_table | 2745 | -165 |
+| close_lookup_table | 2650 | -164 |
 
 #### 2026-07-02 10:58:38.342702791 UTC
 
