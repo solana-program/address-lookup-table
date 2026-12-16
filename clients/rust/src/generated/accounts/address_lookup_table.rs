@@ -5,6 +5,7 @@
 //! <https://github.com/codama-idl/codama>
 
 use {
+    crate::hooked::OptionalAddress,
     borsh::{BorshDeserialize, BorshSerialize},
     solana_address::Address,
     spl_collections::TrailingVec,
@@ -16,7 +17,7 @@ pub struct AddressLookupTable {
     pub deactivation_slot: u64,
     pub last_extended_slot: u64,
     pub last_extended_slot_start_index: u8,
-    pub authority: Option<Address>,
+    pub authority: OptionalAddress,
     pub padding: u16,
     pub addresses: TrailingVec<Address>,
 }

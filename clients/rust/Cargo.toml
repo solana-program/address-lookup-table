@@ -21,3 +21,7 @@ solana-instruction = "4.0"
 solana-program-error = "3.0"
 solana-rpc-client = { version = "3.0", optional = true }
 spl-collections = { version = "0.1", features = ["borsh"] }
+
+[dev-dependencies]
+solana-address-lookup-table-program = { path = "../../program" }
+solana-pubkey = { workspace = true }

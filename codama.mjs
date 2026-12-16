@@ -23,16 +23,20 @@ export default {
                 },
             ],
         },
-        rust: {
-            from: '@codama/renderers-rust',
-            args: [
-                'clients/rust',
-                {
-                    anchorTraits: false,
-                    formatCode: true,
-                    toolchain: `+${nightly}`,
-                },
-            ],
-        },
+        rust: [
+            './scripts/codama-rust-fixed-options.mjs',
+            {
+                from: '@codama/renderers-rust',
+                args: [
+                    'clients/rust',
+                    {
+                        anchorTraits: false,
+                        formatCode: true,
+                        linkOverrides: { definedTypes: { optionalAddress: 'hooked' } },
+                        toolchain: `+${nightly}`,
+                    },
+                ],
+            },
+        ],
     },
 };
