@@ -33,11 +33,9 @@ pub fn new_address_lookup_table(
 pub fn lookup_table_account(address_lookup_table: AddressLookupTable<'static>) -> Account {
     let data = address_lookup_table.serialize_for_tests().unwrap();
     let rent_exempt_balance = Rent::default().minimum_balance(data.len());
-    let mut account = Account::new(
+    Account::new_with_data(
         rent_exempt_balance,
-        data.len(),
+        data,
         &solana_address_lookup_table_program::id(),
-    );
-    account.data = data;
-    account
+    )
 }

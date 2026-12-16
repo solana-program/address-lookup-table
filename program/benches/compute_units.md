@@ -1,3 +1,31 @@
+#### 2026-12-16 16:51:47.444128112 UTC
+
+Solana CLI Version: solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+
+| Name | CUs | Delta |
+|------|------|-------|
+| create_lookup_table | 9539 | -331 |
+| freeze_lookup_table | 1657 | -153 |
+| extend_lookup_table_from_0_to_1 | 5388 | -250 |
+| extend_lookup_table_from_0_to_10 | 7549 | -250 |
+| extend_lookup_table_from_0_to_38 | 14273 | -250 |
+| extend_lookup_table_from_1_to_2 | 5388 | -250 |
+| extend_lookup_table_from_1_to_10 | 7309 | -250 |
+| extend_lookup_table_from_1_to_39 | 14273 | -250 |
+| extend_lookup_table_from_5_to_6 | 5388 | -250 |
+| extend_lookup_table_from_5_to_15 | 7550 | -250 |
+| extend_lookup_table_from_5_to_43 | 14273 | -250 |
+| extend_lookup_table_from_25_to_26 | 5391 | -250 |
+| extend_lookup_table_from_25_to_35 | 7552 | -250 |
+| extend_lookup_table_from_25_to_63 | 14276 | -250 |
+| extend_lookup_table_from_50_to_88 | 14279 | -250 |
+| extend_lookup_table_from_100_to_138 | 14285 | -250 |
+| extend_lookup_table_from_150_to_188 | 14292 | -250 |
+| extend_lookup_table_from_200_to_238 | 14298 | -250 |
+| extend_lookup_table_from_255_to_256 | 5420 | -250 |
+| deactivate_lookup_table | 2745 | -165 |
+| close_lookup_table | 2650 | -164 |
+
 #### 2026-07-02 10:58:38.342702791 UTC
 
 Solana CLI Version: solana-cli 4.0.3 (src:dc23ae22; feat:6ff76655, client:Agave)

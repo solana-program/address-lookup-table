@@ -40,7 +40,7 @@ fn test_create_lookup_table_idempotent() {
         &[
             (lookup_table_address, Account::default()),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::success()],
@@ -87,7 +87,7 @@ fn test_create_lookup_table_use_payer_as_authority() {
     mollusk.warp_to_slot(test_recent_slot + 1);
 
     let payer = Pubkey::new_unique();
-    let payer_account = Account::new(100_000_000, 0, &system_program::id());
+    let payer_account = Account::empty(100_000_000, &system_program::id());
 
     let (create_lookup_table_ix, lookup_table_address) =
         create_lookup_table(payer, payer, test_recent_slot);
@@ -118,7 +118,7 @@ fn test_create_lookup_table_not_recent_slot() {
         &[
             (lookup_table_address, Account::default()),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::InvalidInstructionData)],
@@ -145,7 +145,7 @@ fn test_create_lookup_table_pda_mismatch() {
         &[
             (wrong_pda, Account::default()),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::InvalidArgument)],
