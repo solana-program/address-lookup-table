@@ -49,15 +49,8 @@ fn lookup_table_account(authority: &Pubkey, num_keys: usize, deactivated: bool) 
         }
     };
     let data = state.serialize_for_tests().unwrap();
-    let data_len = data.len();
-    let lamports = Rent::default().minimum_balance(data_len);
-    let mut account = Account::new(
-        lamports,
-        data_len,
-        &solana_address_lookup_table_program::id(),
-    );
-    account.data = data;
-    account
+    let lamports = Rent::default().minimum_balance(data.len());
+    Account::new_with_data(lamports, data, &solana_address_lookup_table_program::id())
 }
 
 pub fn create_lookup_table() -> BenchContext {
@@ -71,7 +64,7 @@ pub fn create_lookup_table() -> BenchContext {
         (authority, Account::default()),
         (
             payer,
-            Account::new(100_000_000_000, 0, &system_program::id()),
+            Account::empty(100_000_000_000, &system_program::id()),
         ),
         keyed_account_for_system_program(),
     ];
@@ -97,7 +90,7 @@ pub fn extend_lookup_table(from: usize, to: usize) -> BenchContext {
         (authority, Account::default()),
         (
             payer,
-            Account::new(100_000_000_000, 0, &system_program::id()),
+            Account::empty(100_000_000_000, &system_program::id()),
         ),
         keyed_account_for_system_program(),
     ];

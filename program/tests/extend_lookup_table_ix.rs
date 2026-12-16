@@ -60,7 +60,7 @@ fn test_extend_lookup_table() {
     let payer = Pubkey::new_unique();
     let authority = Pubkey::new_unique();
     let current_bank_slot = 1;
-    let rent = mollusk.sysvars.rent.clone();
+    let rent = mollusk.rent().clone();
 
     for extend_same_slot in [true, false] {
         for (num_existing_addresses, num_new_addresses, expected_result) in [
@@ -100,7 +100,7 @@ fn test_extend_lookup_table() {
             let accounts = vec![
                 (lookup_table_address, lookup_table_account.clone()),
                 (authority, Account::default()),
-                (payer, Account::new(100_000_000, 0, &system_program::id())),
+                (payer, Account::empty(100_000_000, &system_program::id())),
                 keyed_account_for_system_program(),
             ];
 
@@ -170,7 +170,7 @@ fn test_extend_lookup_table_with_wrong_authority() {
         &[
             (lookup_table_address, lookup_table_account),
             (wrong_authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::IncorrectAuthority)],
@@ -198,7 +198,7 @@ fn test_extend_lookup_table_without_signing() {
         &[
             (lookup_table_address, lookup_table_account),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::MissingRequiredSignature)],
@@ -229,7 +229,7 @@ fn test_extend_deactivated_lookup_table() {
         &[
             (lookup_table_address, lookup_table_account),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::InvalidArgument)],
@@ -256,7 +256,7 @@ fn test_extend_immutable_lookup_table() {
         &[
             (lookup_table_address, lookup_table_account),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::Immutable)],
@@ -301,13 +301,13 @@ fn test_extend_prepaid_lookup_table_without_payer() {
         // calculate required rent exempt balance for adding one address
         let mut temp_lookup_table = new_address_lookup_table(Some(authority), 1);
         let data = temp_lookup_table.clone().serialize_for_tests().unwrap();
-        let rent_exempt_balance = mollusk.sysvars.rent.minimum_balance(data.len());
+        let rent_exempt_balance = mollusk.rent().minimum_balance(data.len());
 
         // prepay for one address
         lookup_table_account.set_lamports(rent_exempt_balance);
 
         // test will extend table in the current bank's slot
-        temp_lookup_table.meta.last_extended_slot = mollusk.sysvars.clock.slot;
+        temp_lookup_table.meta.last_extended_slot = mollusk.clock().slot;
 
         (
             lookup_table_account,
@@ -363,7 +363,7 @@ fn test_extend_readonly() {
         &[
             (lookup_table_address, lookup_table_account),
             (authority, Account::default()),
-            (payer, Account::new(100_000_000, 0, &system_program::id())),
+            (payer, Account::empty(100_000_000, &system_program::id())),
             keyed_account_for_system_program(),
         ],
         &[Check::err(ProgramError::Custom(

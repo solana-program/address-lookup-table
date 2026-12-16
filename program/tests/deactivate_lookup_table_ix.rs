@@ -32,11 +32,12 @@ fn test_deactivate_lookup_table() {
 
     let lookup_table_account = result.get_account(&lookup_table_address).unwrap();
 
+    let current_slot = mollusk.clock().slot;
     let lookup_table = AddressLookupTable::deserialize(lookup_table_account.data()).unwrap();
-    assert_eq!(lookup_table.meta.deactivation_slot, 0);
+    assert_eq!(lookup_table.meta.deactivation_slot, current_slot);
 
     // Check that only the deactivation slot changed
-    initialized_table.meta.deactivation_slot = 0;
+    initialized_table.meta.deactivation_slot = current_slot;
     assert_eq!(initialized_table, lookup_table);
 }
 
